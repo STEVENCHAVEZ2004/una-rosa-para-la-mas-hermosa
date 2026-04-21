@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para la Más Hermosa</title>
+
+<style>
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden; /* solo bloquea horizontal */
+}
+
+/* --- FONDO --- */
+.fondo-imagen {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), 
+    url('https://images.unsplash.com/photo-1518199266791-c399a9560528?q=80&w=1920&auto=format&fit=crop');
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* --- CONTENEDOR --- */
+.contenedor {
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    max-width: 800px;
+    width: 100%;
+}
+
+/* --- TITULO --- */
+h1 {
+    font-size: 3.5em;
+    animation: latido 2s infinite;
+}
+
+@keyframes latido {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.05);}
+    100% {transform: scale(1);}
+}
+
+.subtitulo {
+    color: #ffdede;
+}
+
+/* --- FOTO --- */
+.marco-foto {
+    position: relative;
+    display: inline-block;
+    padding: 15px;
+    border-radius: 50%;
+}
+
+/* brillo */
+.marco-foto::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 110%;
+    height: 110%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,105,180,0.7), transparent 70%);
+    filter: blur(15px);
+    animation: brillo 3s infinite;
+}
+
+@keyframes brillo {
+    0% {transform: scale(1); opacity: 0.6;}
+    50% {transform: scale(1.2); opacity: 1;}
+    100% {transform: scale(1); opacity: 0.6;}
+}
+
+.foto-pequena {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 4px solid white;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+/* hover */
+.marco-foto a:hover img {
+    transform: scale(1.08);
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(255,105,180,0.8);
+}
+
+/* --- FRASES --- */
+.contenedor-movimiento {
+    overflow: hidden;
+    background: rgba(255,20,147,0.2);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+/* escritorio: animación */
+.frases-movimiento {
+    display: flex;
+    gap: 40px;
+    animation: mover 40s linear infinite;
+}
+
+.frases-movimiento p {
+    white-space: pre-line;
+    min-width: 300px;
+    font-style: italic;
+}
+
+.frases-movimiento p::after {
+    content: " ❤️";
+}
+
+@keyframes mover {
+    0% {transform: translateX(100%);}
+    100% {transform: translateX(-100%);}
+}
+
+/* --- RESPONSIVE (CELULAR) --- */
+@media (max-width:600px){
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .foto-pequena {
+        width:120px;
+        height:120px;
+    }
+
+    .frases-movimiento {
+        flex-direction: column; /* vertical */
+        animation: none;        /* sin animación */
+    }
+
+    .frases-movimiento p {
+        min-width: auto;
+        width: 100%;
+        text-align: center;
+    }
+
+    .contenedor {
+        padding: 20px;
+    }
+
+    body {
+        overflow-y: auto; /* permite scroll */
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo-imagen">
+<div class="contenedor">
+
+<h1>Como tu ninguna porque eres hermosa</h1>
+<h2 class="subtitulo">Más de lo que las palabras pueden decir</h2>
+
+<div class="marco-foto">
+    <a href="https://youtu.be/X5mWSZSAIOA?si=RxNHTH1MGI5iBzdl" target="_blank">
+        <img src="jhoana.jpeg" class="foto-pequena">
+    </a>
+</div>
+
+<div class="contenedor-movimiento">
+<div class="frases-movimiento">
+    <p>Tu sonrisa es lo mas hermoso</p>
+                    <p>Eres la casualidad más bonita</p>
+                    <p>Cada día te admiro</p>
+                    <p>Mi lugar favorito eres tu</p>
+                    <p>Gracias por existir</p>
+                    <p>Eres la musa de mis pensamientos</p>
+                    <p>Tu sonrisa ilumina el mundo</p>
+
+
+</div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
